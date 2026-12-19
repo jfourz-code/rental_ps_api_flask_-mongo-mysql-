@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Rental PS - Orang 4 (Rentals)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "MySQL - GET All Rentals",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/rentals",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "rentals"]
+        }
+      }
+    },
+    {
+      "name": "MySQL - POST Rental",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": null,\n  \"customer_id\": null,\n  \"status\": \"ongoing\",\n  \"total_amount\": 30000,\n  \"created_by\": 1\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/rentals",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "rentals"]
+        }
+      }
+    },
+    {
+      "name": "MySQL - PATCH Rental",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"finished\",\n  \"total_amount\": 40000\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/rentals/1",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "rentals", "1"]
+        }
+      }
+    },
+    {
+      "name": "MySQL - DELETE Rental",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/rentals/1",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "rentals", "1"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - GET All Rentals",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/rentals",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "rentals"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - POST Rental",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": null,\n  \"customer_id\": null,\n  \"status\": \"ongoing\",\n  \"total_amount\": 30000,\n  \"created_by\": 1\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/rentals",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "rentals"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - PATCH Rental",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"finished\",\n  \"total_amount\": 40000\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/rentals/1",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "rentals", "1"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - DELETE Rental",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/rentals/1",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "rentals", "1"]
+        }
+      }
+    }
+  ]
+}
