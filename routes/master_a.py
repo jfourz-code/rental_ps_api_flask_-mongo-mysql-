@@ -5,7 +5,6 @@ mysql_master_a_bp = Blueprint("mysql_master_a", __name__, url_prefix="/api/mysql
 mongo_master_a_bp = Blueprint("mongo_master_a", __name__, url_prefix="/api/mongo")
 
 
-
 # MYSQL - CUSTOMERS (4 Endpoint CRUD)
 @mysql_master_a_bp.route("/customers", methods=["GET"])
 def mysql_get_customers():

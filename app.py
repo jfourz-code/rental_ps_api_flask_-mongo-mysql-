@@ -1,9 +1,12 @@
 from flask import Flask, jsonify
 from config.db import get_mysql_conn, get_mongo_db
+
+# orang 1
 from routes.master_a import mysql_master_a_bp, mongo_master_a_bp
 
 app = Flask(__name__)
 
+# orang 1
 app.register_blueprint(mysql_master_a_bp)
 app.register_blueprint(mongo_master_a_bp)
 
