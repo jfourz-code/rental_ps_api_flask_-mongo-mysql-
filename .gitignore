@@ -1,0 +1,51 @@
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+
+# Python Cache & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Flask & Logs
+instance/
+.webassets-cache
+*.log
+logs/
+
+# IDE & Text Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files (Windows, Linux, macOS)
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# Local Temp / Backup Files
+*.tmp
+*.bak
+*.swp

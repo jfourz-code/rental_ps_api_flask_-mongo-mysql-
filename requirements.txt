@@ -1,0 +1,11 @@
+# flask
+flask
+
+# connect to mongo
+pymongo
+
+# connect to mysql
+pymysql
+
+# enviroment
+python-dotenv
