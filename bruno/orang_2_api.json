@@ -1,158 +1,136 @@
 {
   "info": {
-    "name": "Orang 2 - Stations (MySQL & MongoDB)",
-    "description": "Koleksi 8 endpoint CRUD untuk entitas stations (4 MySQL + 4 MongoDB)",
+    "name": "Rental PS - Orang 2 (Stations)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "baseUrl",
-      "value": "http://127.0.0.1:5000",
-      "type": "string"
-    }
-  ],
   "item": [
     {
-      "name": "MySQL - Stations",
-      "item": [
-        {
-          "name": "1. GET All Stations (MySQL)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/mysql/stations",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mysql", "stations"]
-            }
-          }
-        },
-        {
-          "name": "2. POST Create Station (MySQL)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Station 01 - VIP PS5\",\n  \"ps_type\": \"PS5\",\n  \"price_per_hour\": 25000,\n  \"status\": \"available\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/mysql/stations",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mysql", "stations"]
-            }
-          }
-        },
-        {
-          "name": "3. PATCH Update Station (MySQL)",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"price_per_hour\": 30000,\n  \"status\": \"maintenance\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/mysql/stations/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mysql", "stations", "1"]
-            }
-          }
-        },
-        {
-          "name": "4. DELETE Station (MySQL)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/mysql/stations/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mysql", "stations", "1"]
-            }
-          }
+      "name": "MySQL - GET All Stations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/stations",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "stations"]
         }
-      ]
+      }
     },
     {
-      "name": "MongoDB - Stations",
-      "item": [
-        {
-          "name": "1. GET All Stations (MongoDB)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/mongo/stations",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mongo", "stations"]
-            }
-          }
+      "name": "MySQL - POST Station",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"PS5-02\",\n  \"ps_type_id\": 2,\n  \"status\": \"active\",\n  \"tv_info\": \"Sony 55 inch 4K\",\n  \"notes\": \"Unit baru\"\n}"
         },
-        {
-          "name": "2. POST Create Station (MongoDB)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Station 01 - VIP PS5\",\n  \"ps_type\": \"PS5\",\n  \"price_per_hour\": 25000,\n  \"status\": \"available\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/mongo/stations",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mongo", "stations"]
-            }
-          }
-        },
-        {
-          "name": "3. PATCH Update Station (MongoDB)",
-          "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"price_per_hour\": 30000,\n  \"status\": \"maintenance\"\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/mongo/stations/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mongo", "stations", "1"]
-            }
-          }
-        },
-        {
-          "name": "4. DELETE Station (MongoDB)",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/mongo/stations/1",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "mongo", "stations", "1"]
-            }
-          }
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/stations",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "stations"]
         }
-      ]
+      }
+    },
+    {
+      "name": "MySQL - PATCH Station",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"maintenance\",\n  \"notes\": \"Ganti kabel HDMI\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/stations/3",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "stations", "3"]
+        }
+      }
+    },
+    {
+      "name": "MySQL - DELETE Station",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mysql/stations/3",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mysql", "stations", "3"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - GET All Stations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/stations",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "stations"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - POST Station",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"PS5-02\",\n  \"ps_type_id\": 2,\n  \"status\": \"active\",\n  \"tv_info\": \"Sony 55 inch 4K\",\n  \"notes\": \"Unit baru\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/stations",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "stations"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - PATCH Station",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"maintenance\",\n  \"notes\": \"Ganti kabel HDMI\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/stations/3",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "stations", "3"]
+        }
+      }
+    },
+    {
+      "name": "MongoDB - DELETE Station",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/mongo/stations/3",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "mongo", "stations", "3"]
+        }
+      }
     }
   ]
 }

@@ -1,168 +1,132 @@
 from flask import Blueprint, jsonify, request
+import pymysql
 from config.db import get_mysql_conn, get_mongo_db
 
 mysql_stations_bp = Blueprint("mysql_stations", __name__, url_prefix="/api/mysql")
 mongo_stations_bp = Blueprint("mongo_stations", __name__, url_prefix="/api/mongo")
 
-
-# ==========================================
-# MYSQL - STATIONS (4 Endpoint CRUD)
-# ==========================================
+# ==================== MYSQL ====================
 @mysql_stations_bp.route("/stations", methods=["GET"])
-def mysql_get_stations():
+def get_stations_mysql():
     conn = get_mysql_conn()
     try:
-        with conn.cursor() as cur:
+        with conn.cursor(pymysql.cursors.DictCursor) as cur:
             cur.execute("SELECT * FROM stations")
             data = cur.fetchall()
-        return jsonify({"data": data}), 200
+        return jsonify(data), 200
     finally:
         conn.close()
-
 
 @mysql_stations_bp.route("/stations", methods=["POST"])
-def mysql_create_station():
-    body = request.get_json() or {}
-    name = body.get("name")
-    ps_type = body.get("ps_type")
-    price_per_hour = body.get("price_per_hour")
-    status = body.get("status", "available")
-
-    if not name or not ps_type or price_per_hour is None:
-        return jsonify({"error": "name, ps_type, dan price_per_hour wajib diisi"}), 400
-
+def create_station_mysql():
+    body = request.get_json()
     conn = get_mysql_conn()
     try:
         with conn.cursor() as cur:
-            cur.execute(
-                "INSERT INTO stations (name, ps_type, price_per_hour, status) VALUES (%s, %s, %s, %s)",
-                (name, ps_type, price_per_hour, status),
-            )
+            sql = """
+                INSERT INTO stations (code, ps_type_id, status, tv_info, notes)
+                VALUES (%s, %s, %s, %s, %s)
+            """
+            cur.execute(sql, (
+                body["code"],
+                body["ps_type_id"],
+                body.get("status", "active"),
+                body.get("tv_info"),
+                body.get("notes")
+            ))
+            conn.commit()
             new_id = cur.lastrowid
-        conn.commit()
-        return jsonify({"message": "station berhasil ditambahkan", "id": new_id}), 201
+        return jsonify({"message": "Station created", "id": new_id}), 201
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
     finally:
         conn.close()
 
-
-@mysql_stations_bp.route("/stations/<int:station_id>", methods=["PATCH"])
-def mysql_update_station(station_id):
-    body = request.get_json() or {}
+@mysql_stations_bp.route("/stations/<int:id>", methods=["PATCH"])
+def update_station_mysql(id):
+    body = request.get_json()
+    allowed = ["code", "ps_type_id", "status", "tv_info", "notes"]
     fields = []
     values = []
-
-    if "name" in body:
-        fields.append("name = %s")
-        values.append(body["name"])
-    if "ps_type" in body:
-        fields.append("ps_type = %s")
-        values.append(body["ps_type"])
-    if "price_per_hour" in body:
-        fields.append("price_per_hour = %s")
-        values.append(body["price_per_hour"])
-    if "status" in body:
-        fields.append("status = %s")
-        values.append(body["status"])
-
+    for key in allowed:
+        if key in body:
+            fields.append(f"{key} = %s")
+            values.append(body[key])
     if not fields:
-        return jsonify({"error": "tidak ada field yang diubah"}), 400
-
-    values.append(station_id)
-    sql = f"UPDATE stations SET {', '.join(fields)} WHERE id = %s"
+        return jsonify({"error": "No valid fields to update"}), 400
+    values.append(id)
 
     conn = get_mysql_conn()
     try:
         with conn.cursor() as cur:
+            sql = f"UPDATE stations SET {', '.join(fields)} WHERE id = %s"
             cur.execute(sql, values)
+            conn.commit()
             if cur.rowcount == 0:
-                return jsonify({"error": "station tidak ditemukan"}), 404
-        conn.commit()
-        return jsonify({"message": "station berhasil diperbarui"}), 200
+                return jsonify({"error": "Station not found"}), 404
+        return jsonify({"message": "Station updated"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
     finally:
         conn.close()
 
-
-@mysql_stations_bp.route("/stations/<int:station_id>", methods=["DELETE"])
-def mysql_delete_station(station_id):
+@mysql_stations_bp.route("/stations/<int:id>", methods=["DELETE"])
+def delete_station_mysql(id):
     conn = get_mysql_conn()
     try:
         with conn.cursor() as cur:
-            cur.execute("DELETE FROM stations WHERE id = %s", (station_id,))
+            cur.execute("DELETE FROM stations WHERE id = %s", (id,))
+            conn.commit()
             if cur.rowcount == 0:
-                return jsonify({"error": "station tidak ditemukan"}), 404
-        conn.commit()
-        return jsonify({"message": "station berhasil dihapus"}), 200
+                return jsonify({"error": "Station not found"}), 404
+        return jsonify({"message": "Station deleted"}), 200
     finally:
         conn.close()
 
-
-# ==========================================
-# MONGODB - STATIONS (4 Endpoint CRUD)
-# ==========================================
+# ==================== MONGO ====================
 @mongo_stations_bp.route("/stations", methods=["GET"])
-def mongo_get_stations():
+def get_stations_mongo():
     db = get_mongo_db()
     data = list(db.stations.find({}, {"_id": 0}))
-    return jsonify({"data": data}), 200
-
+    return jsonify(data), 200
 
 @mongo_stations_bp.route("/stations", methods=["POST"])
-def mongo_create_station():
-    body = request.get_json() or {}
-    name = body.get("name")
-    ps_type = body.get("ps_type")
-    price_per_hour = body.get("price_per_hour")
-    status = body.get("status", "available")
-
-    if not name or not ps_type or price_per_hour is None:
-        return jsonify({"error": "name, ps_type, dan price_per_hour wajib diisi"}), 400
-
+def create_station_mongo():
+    body = request.get_json()
     db = get_mongo_db()
-    last_doc = db.stations.find_one(sort=[("id", -1)])
-    new_id = (last_doc["id"] + 1) if last_doc else 1
+    last = db.stations.find_one(sort=[("id", -1)])
+    new_id = (last["id"] + 1) if last else 1
 
-    new_station = {
+    doc = {
         "id": new_id,
-        "name": name,
-        "ps_type": ps_type,
-        "price_per_hour": price_per_hour,
-        "status": status,
+        "code": body["code"],
+        "ps_type_id": body["ps_type_id"],
+        "status": body.get("status", "active"),
+        "tv_info": body.get("tv_info"),
+        "notes": body.get("notes")
     }
-    db.stations.insert_one(new_station)
-    new_station.pop("_id", None)
-    return jsonify({"message": "station berhasil ditambahkan", "data": new_station}), 201
+    db.stations.insert_one(doc)
+    doc.pop("_id", None)
+    return jsonify({"message": "Station created", "data": doc}), 201
 
-
-@mongo_stations_bp.route("/stations/<int:station_id>", methods=["PATCH"])
-def mongo_update_station(station_id):
-    body = request.get_json() or {}
-    update_data = {}
-
-    if "name" in body:
-        update_data["name"] = body["name"]
-    if "ps_type" in body:
-        update_data["ps_type"] = body["ps_type"]
-    if "price_per_hour" in body:
-        update_data["price_per_hour"] = body["price_per_hour"]
-    if "status" in body:
-        update_data["status"] = body["status"]
-
+@mongo_stations_bp.route("/stations/<int:id>", methods=["PATCH"])
+def update_station_mongo(id):
+    body = request.get_json()
+    db = get_mongo_db()
+    allowed = ["code", "ps_type_id", "status", "tv_info", "notes"]
+    update_data = {k: body[k] for k in allowed if k in body}
     if not update_data:
-        return jsonify({"error": "tidak ada field yang diubah"}), 400
+        return jsonify({"error": "No valid fields to update"}), 400
 
+    res = db.stations.update_one({"id": id}, {"$set": update_data})
+    if res.matched_count == 0:
+        return jsonify({"error": "Station not found"}), 404
+    return jsonify({"message": "Station updated"}), 200
+
+@mongo_stations_bp.route("/stations/<int:id>", methods=["DELETE"])
+def delete_station_mongo(id):
     db = get_mongo_db()
-    result = db.stations.update_one({"id": station_id}, {"$set": update_data})
-    if result.matched_count == 0:
-        return jsonify({"error": "station tidak ditemukan"}), 404
-
-    return jsonify({"message": "station berhasil diperbarui"}), 200
-
-
-@mongo_stations_bp.route("/stations/<int:station_id>", methods=["DELETE"])
-def mongo_delete_station(station_id):
-    db = get_mongo_db()
-    result = db.stations.delete_one({"id": station_id})
-    if result.deleted_count == 0:
-        return jsonify({"error": "station tidak ditemukan"}), 404
-
-    return jsonify({"message": "station berhasil dihapus"}), 200
+    res = db.stations.delete_one({"id": id})
+    if res.deleted_count == 0:
+        return jsonify({"error": "Station not found"}), 404
+    return jsonify({"message": "Station deleted"}), 200
