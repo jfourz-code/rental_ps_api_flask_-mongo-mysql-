@@ -1,11 +1,16 @@
 from flask import Flask, jsonify
 from config.db import get_mysql_conn, get_mongo_db
 from routes.master_a import mysql_master_a_bp, mongo_master_a_bp
+#orang 2
+from routes.stations import mysql_stations_bp, mongo_stations_bp
 
 app = Flask(__name__)
 
 app.register_blueprint(mysql_master_a_bp)
 app.register_blueprint(mongo_master_a_bp)
+#orang 2
+app.register_blueprint(mysql_stations_bp)
+app.register_blueprint(mongo_stations_bp)
 
 
 @app.route("/api/health", methods=["GET"])
