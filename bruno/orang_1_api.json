@@ -1,43 +1,44 @@
 {
   "info": {
-    "name": "Rental PS API - Orang 1 (Customers)",
-    "description": "Collection CRUD customers (MySQL & MongoDB) dan health check untuk Flask API Rental PS.",
+    "name": "Orang 1 - customers",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
   "item": [
     {
-      "name": "Health Check",
+      "name": "0 Health check",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://127.0.0.1:5000/api/health",
-          "protocol": "http",
-          "host": ["127", "0", "0", "1"],
-          "port": "5000",
+          "raw": "{{base_url}}/api/health",
+          "host": ["{{base_url}}"],
           "path": ["api", "health"]
         }
       }
     },
     {
-      "name": "MySQL - Customers",
+      "name": "MySQL",
       "item": [
         {
-          "name": "GET All Customers (MySQL)",
+          "name": "1 GET semua customer",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:5000/api/mysql/customers",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
+              "raw": "{{base_url}}/api/mysql/customers",
+              "host": ["{{base_url}}"],
               "path": ["api", "mysql", "customers"]
             }
           }
         },
         {
-          "name": "POST Create Customer (MySQL)",
+          "name": "2 POST tambah customer (201)",
           "request": {
             "method": "POST",
             "header": [
@@ -46,26 +47,50 @@
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "customers"]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Andi Wijaya\",\n  \"phone\": \"081999888777\"\n}",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phone\": \"081999888777\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5000/api/mysql/customers",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mysql", "customers"]
             }
           }
         },
         {
-          "name": "PATCH Update Customer (MySQL)",
+          "name": "3 POST no HP sama (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "customers"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phone\": \"081999888777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 PATCH ubah nama (200)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -74,59 +99,53 @@
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/customers/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "customers", "5"]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"phone\": \"081111222333\"\n}",
+              "raw": "{\n  \"name\": \"Budi Santoso Edit\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5000/api/mysql/customers/3",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mysql", "customers", "3"]
             }
           }
         },
         {
-          "name": "DELETE Soft Delete Customer (MySQL)",
+          "name": "5 DELETE nonaktifkan (200)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:5000/api/mysql/customers/3",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mysql", "customers", "3"]
+              "raw": "{{base_url}}/api/mysql/customers/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "customers", "5"]
             }
           }
         }
       ]
     },
     {
-      "name": "MongoDB - Customers",
+      "name": "MongoDB",
       "item": [
         {
-          "name": "GET All Customers (MongoDB)",
+          "name": "1 GET semua customer",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:5000/api/mongo/customers",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
+              "raw": "{{base_url}}/api/mongo/customers",
+              "host": ["{{base_url}}"],
               "path": ["api", "mongo", "customers"]
             }
           }
         },
         {
-          "name": "POST Create Customer (MongoDB)",
+          "name": "2 POST tambah customer (201)",
           "request": {
             "method": "POST",
             "header": [
@@ -135,26 +154,50 @@
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "customers"]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Andi Wijaya\",\n  \"phone\": \"081999888777\"\n}",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phone\": \"081999888777\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5000/api/mongo/customers",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mongo", "customers"]
             }
           }
         },
         {
-          "name": "PATCH Update Customer (MongoDB)",
+          "name": "3 POST no HP sama (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/customers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "customers"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phone\": \"081999888777\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 PATCH ubah nama (200)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -163,35 +206,31 @@
                 "value": "application/json"
               }
             ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/customers/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "customers", "5"]
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"phone\": \"081111222333\"\n}",
+              "raw": "{\n  \"name\": \"Budi Santoso Edit\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:5000/api/mongo/customers/3",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mongo", "customers", "3"]
             }
           }
         },
         {
-          "name": "DELETE Soft Delete Customer (MongoDB)",
+          "name": "5 DELETE nonaktifkan (200)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:5000/api/mongo/customers/3",
-              "protocol": "http",
-              "host": ["127", "0", "0", "1"],
-              "port": "5000",
-              "path": ["api", "mongo", "customers", "3"]
+              "raw": "{{base_url}}/api/mongo/customers/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "customers", "5"]
             }
           }
         }
