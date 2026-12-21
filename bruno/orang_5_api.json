@@ -1,0 +1,692 @@
+{
+  "info": {
+    "name": "Orang 5 - payments",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "MySQL",
+      "item": [
+        {
+          "name": "1 GET semua payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            }
+          }
+        },
+        {
+          "name": "2 POST dp ke reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2,\n  \"reference_no\": \"REF-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST pelunasan ke rental (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_id\": 3,\n  \"type\": \"pelunasan\",\n  \"method\": \"qris\",\n  \"amount\": 10000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST isi reservation_id dan rental_id (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"rental_id\": 3,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST method tidak valid (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"kartu\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 POST amount nol (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 0,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 POST method kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 POST reservasi tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 99,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 PATCH void payment (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "7"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 PATCH void lagi (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "7"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11 PATCH status bukan void (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/8",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "8"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"valid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12 PATCH payment tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13 DELETE payment (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "7"]
+            }
+          }
+        },
+        {
+          "name": "14 DELETE payment pelunasan (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/8",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "8"]
+            }
+          }
+        },
+        {
+          "name": "15 DELETE payment tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/payments/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "payments", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "item": [
+        {
+          "name": "1 GET semua payment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            }
+          }
+        },
+        {
+          "name": "2 POST dp ke reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2,\n  \"reference_no\": \"REF-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST pelunasan ke rental (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rental_id\": 3,\n  \"type\": \"pelunasan\",\n  \"method\": \"qris\",\n  \"amount\": 10000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST isi reservation_id dan rental_id (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"rental_id\": 3,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST method tidak valid (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"kartu\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 POST amount nol (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 0,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 POST method kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"type\": \"dp\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 POST reservasi tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 99,\n  \"type\": \"dp\",\n  \"method\": \"cash\",\n  \"amount\": 5000,\n  \"received_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 PATCH void payment (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "7"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 PATCH void lagi (409)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "7"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11 PATCH status bukan void (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/8",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "8"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"valid\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12 PATCH payment tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"void\",\n  \"void_reason\": \"Salah input nominal\",\n  \"voided_by\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13 DELETE payment (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/7",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "7"]
+            }
+          }
+        },
+        {
+          "name": "14 DELETE payment pelunasan (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/8",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "8"]
+            }
+          }
+        },
+        {
+          "name": "15 DELETE payment tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/payments/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "payments", "999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

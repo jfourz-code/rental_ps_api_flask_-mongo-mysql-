@@ -1,0 +1,484 @@
+{
+  "info": {
+    "name": "Orang 3 - reservations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "MySQL",
+      "item": [
+        {
+          "name": "1 GET semua reservasi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations"]
+            }
+          }
+        },
+        {
+          "name": "2 POST tambah reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"2026-12-28 18:00:00\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST dp_required kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST format dp_deadline salah (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"28-12-2026\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST customer tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 99,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"2026-12-28 18:00:00\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 PATCH ubah status dan dp (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\",\n  \"dp_required\": 12000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH reservasi tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 DELETE reservasi masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "2"]
+            }
+          }
+        },
+        {
+          "name": "10 DELETE reservasi baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "4"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE reservasi tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/reservations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "reservations", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "item": [
+        {
+          "name": "1 GET semua reservasi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations"]
+            }
+          }
+        },
+        {
+          "name": "2 POST tambah reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"2026-12-28 18:00:00\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST dp_required kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST format dp_deadline salah (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"28-12-2026\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST customer tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 99,\n  \"estimated_total\": 24000,\n  \"dp_required\": 10000,\n  \"dp_deadline\": \"2026-12-28 18:00:00\",\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 PATCH ubah status dan dp (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\",\n  \"dp_required\": 12000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH reservasi tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 DELETE reservasi masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/2",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "2"]
+            }
+          }
+        },
+        {
+          "name": "10 DELETE reservasi baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "4"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE reservasi tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/reservations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "reservations", "999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

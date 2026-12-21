@@ -1,0 +1,484 @@
+{
+  "info": {
+    "name": "Orang 2 - stations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "MySQL",
+      "item": [
+        {
+          "name": "1 GET semua station",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations"]
+            }
+          }
+        },
+        {
+          "name": "2 POST tambah station (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS4-02\",\n  \"ps_type_id\": 2,\n  \"status\": \"active\",\n  \"tv_info\": \"LED 43 inch\",\n  \"notes\": \"Station baru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST code sama (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS4-02\",\n  \"ps_type_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST code kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ps_type_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST ps_type_id tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS9-01\",\n  \"ps_type_id\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 PATCH ubah status dan notes (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "5"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"maintenance\",\n  \"notes\": \"Sedang dicek\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "5"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rusak\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH station tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"tes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 DELETE station masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "1"]
+            }
+          }
+        },
+        {
+          "name": "10 DELETE station baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "5"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE station tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/stations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "stations", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "item": [
+        {
+          "name": "1 GET semua station",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations"]
+            }
+          }
+        },
+        {
+          "name": "2 POST tambah station (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS4-02\",\n  \"ps_type_id\": 2,\n  \"status\": \"active\",\n  \"tv_info\": \"LED 43 inch\",\n  \"notes\": \"Station baru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST code sama (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS4-02\",\n  \"ps_type_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST code kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ps_type_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST ps_type_id tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PS9-01\",\n  \"ps_type_id\": 99\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 PATCH ubah status dan notes (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "5"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"maintenance\",\n  \"notes\": \"Sedang dicek\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "5"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rusak\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH station tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"tes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 DELETE station masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "1"]
+            }
+          }
+        },
+        {
+          "name": "10 DELETE station baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "5"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE station tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/stations/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "stations", "999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

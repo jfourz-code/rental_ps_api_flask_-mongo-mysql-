@@ -1,0 +1,560 @@
+{
+  "info": {
+    "name": "Orang 4 - rentals",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "MySQL",
+      "item": [
+        {
+          "name": "1 GET semua rental",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            }
+          }
+        },
+        {
+          "name": "2 POST rental walk-in (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"total_amount\": 15000,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST rental dari reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"customer_id\": 1,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST reservation_id sudah dipakai (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 2,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST created_by kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 POST customer tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 99,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH ubah status dan total (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"total_amount\": 20000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 PATCH rental tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 DELETE rental masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "1"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE rental walk-in baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "4"]
+            }
+          }
+        },
+        {
+          "name": "12 DELETE rental dari reservasi baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "5"]
+            }
+          }
+        },
+        {
+          "name": "13 DELETE rental tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mysql/rentals/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mysql", "rentals", "999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "MongoDB",
+      "item": [
+        {
+          "name": "1 GET semua rental",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            }
+          }
+        },
+        {
+          "name": "2 POST rental walk-in (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"total_amount\": 15000,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3 POST rental dari reservasi (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 1,\n  \"customer_id\": 1,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4 POST reservation_id sudah dipakai (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservation_id\": 2,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5 POST created_by kosong (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6 POST customer tidak ada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 99,\n  \"created_by\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7 PATCH ubah status dan total (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"total_amount\": 20000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8 PATCH status tidak valid (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "4"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"selesai\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9 PATCH rental tidak ada (404)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "999"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10 DELETE rental masih dipakai (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "1"]
+            }
+          }
+        },
+        {
+          "name": "11 DELETE rental walk-in baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/4",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "4"]
+            }
+          }
+        },
+        {
+          "name": "12 DELETE rental dari reservasi baru (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "5"]
+            }
+          }
+        },
+        {
+          "name": "13 DELETE rental tidak ada (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/mongo/rentals/999",
+              "host": ["{{base_url}}"],
+              "path": ["api", "mongo", "rentals", "999"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
